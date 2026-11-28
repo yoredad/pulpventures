@@ -2,6 +2,7 @@
   {
     "id": 1,
     "title": "The Criminal Mastermind",
+    "gender": "M",
     "names": [
       "Dr. Vexor",
       "The Crimson Brain",
@@ -39,6 +40,7 @@
   {
     "id": 2,
     "title": "The Mad Scientist",
+    "gender": "M",
     "names": [
       "Dr. Inferno",
       "Dr. Mortis",
@@ -76,6 +78,7 @@
   {
     "id": 3,
     "title": "The Foreign Spy",
+    "gender": "M",
     "names": [
       "Templeton Peck",
       "Ivan Volkov",
@@ -112,6 +115,7 @@
   {
     "id": 4,
     "title": "The Crime Boss",
+    "gender": "M",
     "names": [
       "Big Lou Marconi",
       "Dutch Malone",
@@ -149,6 +153,7 @@
   {
     "id": 5,
     "title": "The Masked Nemesis",
+    "gender": "M",
     "names": [
       "The Black Cobra",
       "The Iron Phantom",
@@ -186,6 +191,7 @@
   {
     "id": 6,
     "title": "The Evil Aristocrat",
+    "gender": "M",
     "names": [
       "Baron Von Grimm",
       "Count Blackmoor",
@@ -223,6 +229,7 @@
   {
     "id": 7,
     "title": "The Cult Leader",
+    "gender": "M",
     "names": [
       "The Golden Prophet",
       "High Priest Nakar",
@@ -260,6 +267,7 @@
   {
     "id": 8,
     "title": "The Pirate King",
+    "gender": "M",
     "names": [
       "Captain Bloodhawk",
       "Captain Black Jack Vargo",
@@ -297,6 +305,7 @@
   {
     "id": 9,
     "title": "The Geneticist",
+    "gender": "M",
     "names": [
       "Dr. Mureau",
       "The Ape King",
@@ -333,6 +342,7 @@
   {
     "id": 10,
     "title": "The Corrupt Business Tycoon",
+    "gender": "M",
     "names": [
       "Horace Blackwell",
       "Maxwell Sterling",
@@ -370,6 +380,7 @@
   {
     "id": 11,
     "title": "The Rival Ace",
+    "gender": "M",
     "names": [
       "Baron Blitz",
       "Howling Mad Murdock",
@@ -407,6 +418,7 @@
   {
     "id": 12,
     "title": "The Sadistic Enforcer",
+    "gender": "M",
     "names": [
       "Crusher Kane",
       "Bull Brogan",
@@ -444,6 +456,7 @@
   {
     "id": 13,
     "title": "The Femme Fatale",
+    "gender": "F",
     "names": [
       "Velvet Vane",
       "Scarlet Devereaux",
@@ -481,6 +494,7 @@
   {
     "id": 14,
     "title": "The Corrupt Official",
+    "gender": "M",
     "names": [
       "Mayor Black",
       "Commissioner Graves",
@@ -518,6 +532,7 @@
   {
     "id": 15,
     "title": "The Conqueror",
+    "gender": "M",
     "names": [
       "Emperor Zorak",
       "Pharaoh Kazaam",
@@ -554,6 +569,7 @@
   {
     "id": 16,
     "title": "The Occult Master",
+    "gender": "M",
     "names": [
       "The Shadow Pharaoh",
       "Dr. Necros",
@@ -591,6 +607,7 @@
   {
     "id": 17,
     "title": "The Gentleman Thief",
+    "gender": "M",
     "names": [
       "Sebastian Black",
       "The Silver Jackal",
@@ -628,6 +645,7 @@
   {
     "id": 18,
     "title": "The Twisted Inventor",
+    "gender": "M",
     "names": [
       "Dr. Gearheart",
       "Professor Ironhand",
@@ -665,6 +683,7 @@
   {
     "id": 19,
     "title": "The Ruthless Explorer",
+    "gender": "M",
     "names": [
       "Rex Hawthorne",
       "Dirk Blackwood",
@@ -702,6 +721,7 @@
   {
     "id": 20,
     "title": "The Shadowy Society",
+    "gender": "M",
     "names": [
       "The Hidden Regent",
       "Master Zero",

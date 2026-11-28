@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/character_about_modal.gd" id="1_modal"]
 [ext_resource type="Texture2D" path="res://assets/buttons/button_reroll.jpg" id="2_reroll"]
 [ext_resource type="Texture2D" path="res://assets/buttons/button_back.jpg" id="3_back"]
+[ext_resource type="Texture2D" path="res://assets/buttons/button_heroes.jpg" id="4_heroes"]
+[ext_resource type="Texture2D" path="res://assets/buttons/button_villains.jpg" id="5_villains"]
 
 [sub_resource type="StyleBoxFlat" id="ModalPanelStyle"]
 bg_color = Color(0.0863, 0.0706, 0.0588, 1)
@@ -101,6 +103,22 @@ scroll_active = false
 layout_mode = 2
 theme_override_constants/separation = 40
 alignment = 1
+
+[node name="HeroesButton" type="TextureButton" parent="Panel/Margin/Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+texture_normal = ExtResource("4_heroes")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="VillainsButton" type="TextureButton" parent="Panel/Margin/Layout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+texture_normal = ExtResource("5_villains")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="RerollButton" type="TextureButton" parent="Panel/Margin/Layout/Buttons"]
 unique_name_in_owner = true

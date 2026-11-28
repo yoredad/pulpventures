@@ -3,15 +3,14 @@ extends Node
 var missions: Array = []
 var villain: Dictionary = {}
 var hero: Dictionary = {}
-
-var _heroes: Array = []
-var _villains: Array = []
+var hero_types: Array = []
+var villain_types: Array = []
 
 
 func _ready() -> void:
 	_configure_display()
-	_heroes = _load_json_array("res://heroes.json")
-	_villains = _load_json_array("res://villains.json")
+	hero_types = _load_json_array("res://heroes.json")
+	villain_types = _load_json_array("res://villains.json")
 
 
 func _configure_display() -> void:
@@ -34,14 +33,34 @@ func _load_json_array(path: String) -> Array:
 
 
 func select_random_encounter() -> void:
-	villain = _create_character(_villains)
-	hero = _create_character(_heroes)
+	select_random_villain()
+	hero = _create_character(hero_types)
+
+
+func select_random_villain() -> void:
+	villain = _create_character(villain_types)
+
+
+func select_hero(hero_type: Dictionary) -> void:
+	if hero_type.is_empty():
+		return
+	hero = _create_character_from(hero_type)
+
+
+func select_villain(villain_type: Dictionary) -> void:
+	if villain_type.is_empty():
+		return
+	villain = _create_character_from(villain_type)
 
 
 func _create_character(pool: Array) -> Dictionary:
 	if pool.is_empty():
 		return {}
-	var character: Dictionary = (pool.pick_random() as Dictionary).duplicate(true)
+	return _create_character_from(pool.pick_random() as Dictionary)
+
+
+func _create_character_from(template: Dictionary) -> Dictionary:
+	var character: Dictionary = template.duplicate(true)
 	var names: Array = character.get("names", [])
 	var portraits: Array = character.get("portraits", [])
 	character["name"] = names.pick_random() if not names.is_empty() else ""

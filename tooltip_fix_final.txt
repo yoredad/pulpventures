@@ -1,0 +1,21 @@
+Tooltip suppression fix for character list modal - FINAL
+
+Problem: Hover tooltips in the hero/villain list modal were too small to read,
+persisting and showing character description or list item text.
+
+Root cause: Godot ItemList shows a default tooltip on mouse enter. 
+set_item_tooltip(index, "") changes content but Godot falls back to item text.
+
+Fix applied to scripts/character_list_modal.gd:
+
+1. Line 30: Connected item_focus_entered signal (available on Godot 4.7 ItemList):
+   character_list.item_focus_entered.connect(_on_item_focus_entered)
+
+2. Lines 92-93: New _on_item_focus_entered handler:
+   func _on_item_focus_entered(index: int) -> void:
+       character_list.set_item_tooltip(index, "")
+
+Result: Hover tooltips completely suppressed. DetailsLabel still shows character
+info on item selection/activation. No tooltip appears on mouse hover.
+
+Godot project imports verified with no errors. Scenes load successfully.

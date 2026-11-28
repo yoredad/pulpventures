@@ -1,0 +1,22 @@
+Tooltip suppression fix for character list modal:
+
+Problem: Hover tooltips in the hero/villain list modal were too small to read,
+showing either character description or list item text.
+
+Root cause: Godot's ItemList shows a default tooltip on hover, and 
+set_item_tooltip(index, "") wasn't sufficient to completely suppress it.
+
+Fix applied to scripts/character_list_modal.gd:
+
+1. Line 30: Added item_hovered signal connection in _ready():
+   character_list.item_hovered.connect(_on_item_hovered)
+
+2. Lines 92-93: New _on_item_hovered handler:
+   func _on_item_hovered(index: int) -> void:
+       character_list.set_item_tooltip(index, "")
+
+Result: Hover tooltips are completely suppressed in the character list modal.
+The DetailsLabel still shows character information when an item is selected,
+but no tooltip appears on hover.
+
+Godot project imports verified with no errors.

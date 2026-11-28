@@ -2,6 +2,7 @@
   {
     "id": 1,
     "title": "The Two-Fisted Adventurer",
+    "gender": "M",
     "description": "The quintessential pulp hero.",
     "names": [
       "Buck Blitz",
@@ -31,6 +32,7 @@
   {
     "id": 2,
     "title": "The Hard-Boiled Detective",
+    "gender": "M",
     "description": "The king of crime pulp.",
     "names": [
       "Sam Spade",
@@ -60,6 +62,7 @@
   {
     "id": 3,
     "title": "The Masked Avenger",
+    "gender": "M",
     "description": "A secret identity fights crime.",
     "names": [
       "The Shadow",
@@ -87,6 +90,7 @@
   {
     "id": 4,
     "title": "The Soldier of Fortune",
+    "gender": "M",
     "description": "A professional adventurer.",
     "names": [
       "Major Blake Donovan",
@@ -115,6 +119,7 @@
   {
     "id": 5,
     "title": "The Ace Pilot",
+    "gender": "M",
     "description": "Aviation pulps were huge in the 1940s.",
     "names": [
       "Ace Morgan",
@@ -143,6 +148,7 @@
   {
     "id": 6,
     "title": "The Explorer",
+    "gender": "M",
     "description": "The discoverer of lost civilizations.",
     "names": [
       "Indiana Jones",
@@ -171,6 +177,7 @@
   {
     "id": 7,
     "title": "The Gentleman Adventurer",
+    "gender": "M",
     "description": "Equal parts scholar and hero.",
     "names": [
       "Sir Reginald Drake",
@@ -198,6 +205,7 @@
   {
     "id": 8,
     "title": "The Scientific Hero",
+    "gender": "M",
     "description": "The heroic counterpart to the mad scientist.",
     "names": [
       "Dr. Victor Sterling",
@@ -225,6 +233,7 @@
   {
     "id": 9,
     "title": "The Crusading Reporter",
+    "gender": "M",
     "description": "Common in urban adventure pulps.",
     "names": [
       "Tommy Kane",
@@ -252,6 +261,7 @@
   {
     "id": 10,
     "title": "The G-Man",
+    "gender": "M",
     "description": "The federal agent.",
     "names": [
       "Agent Frank Mercer",
@@ -279,6 +289,7 @@
   {
     "id": 11,
     "title": "The Jungle Hero",
+    "gender": "M",
     "description": "Master of the wilderness.",
     "names": [
       "Brock Hunter",
@@ -307,6 +318,7 @@
   {
     "id": 12,
     "title": "The Western Marshal",
+    "gender": "M",
     "description": "The frontier hero adapted into pulp.",
     "names": [
       "Marshal Jed Walker",
@@ -335,6 +347,7 @@
   {
     "id": 13,
     "title": "The Occult Investigator",
+    "gender": "M",
     "description": "Battles supernatural evil.",
     "names": [
       "Dr. Simon Graves",
@@ -362,6 +375,7 @@
   {
     "id": 14,
     "title": "The Amateur Hero",
+    "gender": "M",
     "description": "An ordinary citizen thrust into adventure.",
     "names": [
       "Jimmy Parker",
@@ -389,6 +403,7 @@
   {
     "id": 15,
     "title": "The Vigilante",
+    "gender": "M",
     "description": "Operates beyond the law.",
     "names": [
       "The Midnight Guardian",
@@ -416,6 +431,7 @@
   {
     "id": 16,
     "title": "The Monster Hunter",
+    "gender": "M",
     "description": "A specialist in unusual threats.",
     "names": [
       "Victor Van Helsing",
@@ -444,6 +460,7 @@
   {
     "id": 17,
     "title": "Privateer",
+    "gender": "M",
     "description": "Popular during WWII-era pulp.",
     "names": [
       "Commodore Blackhawk",
@@ -472,6 +489,7 @@
   {
     "id": 18,
     "title": "The Resistance Fighter",
+    "gender": "M",
     "description": "The underdog hero.",
     "names": [
       "Pierre Renault",
@@ -499,6 +517,7 @@
   {
     "id": 19,
     "title": "The Strongman Hero",
+    "gender": "M",
     "description": "The human powerhouse.",
     "names": [
       "Titan Tom Barnes",
@@ -527,6 +546,7 @@
   {
     "id": 20,
     "title": "The Team Leader",
+    "gender": "M",
     "description": "The Doc Savage archetype.",
     "names": [
       "Doc Savage",

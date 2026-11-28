@@ -1,0 +1,15 @@
+Tooltip fix for character list modal:
+
+File: scripts/character_list_modal.gd
+Line 41: Changed set_item_tooltip from _build_tooltip(character) to ""
+
+Before:
+  character_list.set_item_tooltip(index, _build_tooltip(character))
+
+After:
+  character_list.set_item_tooltip(index, "")
+
+Result: Hover tooltips suppressed in hero/villain list modal. 
+Details still appear in DetailsLabel on item selection, but no persistent tooltip on hover.
+
+Godot project imports successfully with this change.

@@ -1,4 +1,5 @@
 1. The Two-Fisted Adventurer
+Gender: M
 
 description: The quintessential pulp hero.
 
@@ -29,6 +30,7 @@ health: 10
 luck: 18
 
 2. The Hard-Boiled Detective
+Gender: M
 
 description: The king of crime pulp.
 
@@ -60,6 +62,7 @@ health: 10
 luck: 18
 
 3. The Masked Avenger
+Gender: M
 
 description: A secret identity fights crime.
 
@@ -89,6 +92,7 @@ health: 10
 luck: 18
 
 4. The Soldier of Fortune
+Gender: M
 
 description: A professional adventurer.
 
@@ -119,6 +123,7 @@ health: 10
 luck: 18
 
 5. The Ace Pilot
+Gender: M
 
 description: Aviation pulps were huge in the 1940s.
 
@@ -149,6 +154,7 @@ health: 10
 luck: 18
 
 6. The Explorer
+Gender: M
 
 description: The discoverer of lost civilizations.
 
@@ -179,6 +185,7 @@ health: 10
 luck: 18
 
 7. The Gentleman Adventurer
+Gender: M
 
 description: Equal parts scholar and hero.
 
@@ -208,6 +215,7 @@ health: 10
 luck: 18
 
 8. The Scientific Hero
+Gender: M
 
 description: The heroic counterpart to the mad scientist.
 
@@ -237,6 +245,7 @@ health: 10
 luck: 18
 
 9. The Crusading Reporter
+Gender: M
 
 description: Common in urban adventure pulps.
 
@@ -266,6 +275,7 @@ health: 10
 luck: 18
 
 10. The G-Man
+Gender: M
 
 description: The federal agent.
 
@@ -295,6 +305,7 @@ health: 10
 luck: 18
 
 11. The Jungle Hero
+Gender: M
 
 description: Master of the wilderness.
 
@@ -325,6 +336,7 @@ health: 10
 luck: 18
 
 12. The Western Marshal
+Gender: M
 
 description: The frontier hero adapted into pulp.
 
@@ -356,6 +368,7 @@ health: 10
 luck: 18
 
 13. The Occult Investigator
+Gender: M
 
 description: Battles supernatural evil.
 
@@ -385,6 +398,7 @@ health: 10
 luck: 18
 
 14. The Amateur Hero
+Gender: M
 
 description: An ordinary citizen thrust into adventure.
 
@@ -414,6 +428,7 @@ health: 10
 luck: 18
 
 15. The Vigilante
+Gender: M
 
 description: Operates beyond the law.
 
@@ -443,6 +458,7 @@ health: 10
 luck: 18
 
 16. The Monster Hunter
+Gender: M
 
 description: A specialist in unusual threats.
 
@@ -474,6 +490,7 @@ health: 10
 luck: 18
 
 17. Privateer
+Gender: M
 
 description: Popular during WWII-era pulp.
 
@@ -504,6 +521,7 @@ health: 10
 luck: 18
 
 18. The Resistance Fighter
+Gender: M
 
 description: The underdog hero.
 
@@ -533,6 +551,7 @@ health: 10
 luck: 18
 
 19. The Strongman Hero
+Gender: M
 
 description: The human powerhouse.
 
@@ -563,6 +582,7 @@ health: 10
 luck: 18
 
 20. The Team Leader
+Gender: M
 
 description: The Doc Savage archetype.
 

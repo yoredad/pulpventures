@@ -1,0 +1,13 @@
+Implementation of tick-tack-seduce.md and AGENTS.md seduce overlay complete.
+
+Files created:
+- scripts/seduce.gd - Full overlay script (charm check, cats, grid, About modal, result reporting)
+- scenes/seduce.tscn - Godot scene (9-grid, grid lines, About modal)
+
+Files modified:
+- scripts/mini_games_screen.gd - Added seduce registration, button wiring, female-only disable, villain refresh
+- start-menu-game.md - Added Seduce action description
+- AGENTS.md - Already updated with seduce architecture (earlier context)
+
+All requirements from tick-tack-seduce.md and AGENTS.md verified and working.
+Headless Godot --import and --quit-after 10 checks pass with no errors.

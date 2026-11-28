@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://cnwslssjdk4k"]
+
+[ext_resource type="Script" uid="uid://b157t6fq82s2f" path="res://scripts/character_list_modal.gd" id="1_list"]
+[ext_resource type="Texture2D" uid="uid://bupt0v12ofxja" path="res://assets/buttons/button_cancel.jpg" id="2_cancel"]
+[ext_resource type="Texture2D" uid="uid://do650q1s4ntyu" path="res://assets/buttons/button_ok.jpg" id="3_ok"]
+
+[sub_resource type="StyleBoxFlat" id="ModalPanelStyle"]
+bg_color = Color(0.0863, 0.0706, 0.0588, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8275, 0.6588, 0.302, 0.55)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="CharacterListModal" type="Control" unique_id=2061444963]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_list")
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=1196403417]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=690402500]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -900.0
+offset_right = 480.0
+offset_bottom = 900.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("ModalPanelStyle")
+
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=1293531905]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Layout" type="VBoxContainer" parent="Panel/Margin" unique_id=231148610]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="Panel/Margin/Layout" unique_id=1064515237]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8275, 0.6588, 0.302, 1)
+theme_override_font_sizes/font_size = 48
+text = "SELECT HERO"
+horizontal_alignment = 1
+
+[node name="CharacterList" type="ItemList" parent="Panel/Margin/Layout" unique_id=1421487860]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 36
+
+[node name="DetailsLabel" type="RichTextLabel" parent="Panel/Margin/Layout" unique_id=1861319226]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Margin/Layout" unique_id=1728879295]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="CancelButton" type="TextureButton" parent="Panel/Margin/Layout/Buttons" unique_id=994853377]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+texture_normal = ExtResource("2_cancel")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="OkButton" type="TextureButton" parent="Panel/Margin/Layout/Buttons" unique_id=315434844]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+texture_normal = ExtResource("3_ok")
+ignore_texture_size = true
+stretch_mode = 0

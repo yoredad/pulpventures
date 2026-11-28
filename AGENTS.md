@@ -11,10 +11,11 @@
 ## Architecture
 - Entry scene: `res://scenes/start_screen.tscn`; flow is start → menu → mini games via `get_tree().change_scene_to_file(...)`.
 - `scenes/main.tscn` and `scripts/main.gd` are legacy placeholders; `themes/mobile_theme.tres` is only used by them. Do not build on them.
-- `GameState` autoload (`scripts/game_state.gd`) holds `missions`, `villain`, `hero` and loads `res://heroes.json` + `res://villains.json` at startup. `select_random_encounter()` picks a random hero and villain and adds current `name` and `portrait` fields to each; the mini games screen calls it once on load.
+- `GameState` autoload (`scripts/game_state.gd`) holds `missions`, `villain`, `hero`, and the global `hero_types` and `villain_types` lists loaded once from `res://heroes.json` and `res://villains.json` at startup. `select_hero(hero_type)`/`select_villain(villain_type)` build the global character from one entry in the matching list, while `select_random_encounter()` picks a random hero from `hero_types` and a random villain from `villain_types`, adding current `name` and `portrait` fields to each. The mini games screen calls `select_random_villain()` and then picks its random hero from `hero_types` on load.
 - `MessageBus` autoload (`scripts/message_bus.gd`) is a global pub/sub bus: `register(topic, reference)` subscribes an object implementing `notify(topic: String, message: String)`; `notify(topic, message)` calls each subscriber registered for that topic. Duplicate references are ignored.
 - `mini_games_screen.gd` intentionally resolves the singleton via `get_node_or_null("/root/GameState")`. If the editor reports `Identifier "GameState" not declared`, reload the project instead of changing the autoload setup.
-- `scenes/mini_games_screen.tscn` reserves the top 300 px as a status area split into three 100 px rows: hero name + ABOUT button, villain name + ABOUT button, and the `%MessageArea` log. ABOUT buttons open `scenes/character_about_modal.tscn`, which shows the current `name`/`portrait` plus character details; REROLL rerolls stats and BACK closes it. The screen registers itself with `MessageBus` for each mini-game topic it launches (currently `outwit`) and replaces `%MessageArea` with each incoming message.
+- `scenes/mini_games_screen.tscn` reserves the top 300 px as a status area split into three 100 px rows: hero name + ABOUT button, villain name + ABOUT button, and the `%MessageArea` log. ABOUT buttons open `scenes/character_about_modal.tscn`, which shows the current `name`/`portrait` plus character details; in hero mode its HEROES button opens the hero list modal, in villain mode its VILLAINS button opens the villain list modal, REROLL rerolls stats and BACK closes it. The screen registers itself with `MessageBus` for each mini-game topic it launches (`outwit`, `seduce`) and replaces `%MessageArea` with each incoming message. It disables `%SeduceButton` unless `GameState.villain.gender == "F"` and refreshes that state whenever the villain changes.
+- The seduce mini game (`scenes/seduce.tscn`) is female-villain-only. Callers enforce the restriction; the overlay assumes a female `GameState.villain`. A cat (full board, no winner) restarts the match; the third cat is a villain victory. The overlay reports `hero wins` or `villain wins` on the `seduce` topic and leaves consequences to the caller.
 - Display is portrait 1080x2400 (`canvas_items` stretch). Desktop/editor use aspect `keep` with a 360x800 window override; `GameState` switches to `EXPAND` on mobile. Keep new UI in 1080x2400 coordinates.
 
 ## Mini game overlay contract
@@ -26,8 +27,8 @@ All mini games follow the same caller/overlay/result contract; do not replace th
   - `minigame_mode = true`: show the mini game's initial/training layout (intro art, message area, Play/Back/About). Used by `mini_games_screen.gd`.
   - `minigame_mode = false`: skip the initial layout and start the game immediately. Used by mission callers.
   - Android back is allowed in minigame mode (closing an open modal first, then the overlay) and blocked in mission mode. Set `get_tree().quit_on_go_back = false` while the overlay is alive and restore the previous value on exit.
-- When the mini game ends, it calls `MessageBus.notify("<topic>", "<result>")` (for example, `notify("outwit", "hero wins")` or `notify("outwit", "villain wins")`), shows the final result for its delay, then frees itself. The caller registers for that topic before launching the overlay and consumes the result in `notify(topic: String, message: String)`.
-- Topic names match the mini game (`outwit`, and the equivalent topic for each future mini game). Define the result vocabulary per mini game.
+- When the mini game ends, it calls `MessageBus.notify("<topic>", "<result>")` (for example, `notify("outwit", "hero wins")` or `notify("outwit", "villain wins")`), shows the final result for its delay, then frees itself. The caller registers for that topic before launching the overlay and consumes the result in `notify(topic: String, message: String)`. Follow the outwit pattern: register in `_ready()` (after an initial `unregister`) and unregister in `_exit_tree()`.
+- Topic names match the mini game (`outwit`, `seduce`, and the equivalent topic for each future mini game). Define the result vocabulary per mini game.
 - The mini games screen is the training caller (`minigame_mode = true`); the mission controller is the mission caller (`minigame_mode = false`).
 - `gun-crowbar-knife-bomb-sword.md` and `scenes/outwit.tscn` are the reference implementation of this contract.
 
@@ -54,7 +55,7 @@ Whenever a `speed`, `strength`, `wits`, `charm`, `agility`, or `luck` check is p
 | 20+ | +5 |
 
 ## Specs and assets
-- Behavior specs: `start-menu-game.md` (screens/buttons), `game_design.md` (adventure phases, mission schema), `combat_mini_game.md` (fight), `gun-crowbar-knife-bomb-sword.md` (outwit), `tick-tack-sexy.md` (seduce). Treat these as the source of truth.
+- Behavior specs: `start-menu-game.md` (screens/buttons), `game_design.md` (adventure phases, mission schema), `combat_mini_game.md` (fight), `gun-crowbar-knife-bomb-sword.md` (outwit), `tick-tack-seduce.md` (seduce). Treat these as the source of truth.
 - Default font: `res://assets/fonts/zai_CourierPolski1941.ttf` (italic variant: `zai_CourierPolski1941_i.ttf`). It is set as the project-wide default via `themes/default_theme.tres` (`gui/theme/custom` in `project.godot`); new text UI picks it up automatically.
 - Button images in `assets/buttons/` are 200x100 JPEGs with baked-in labels; use `TextureButton` with `ignore_texture_size`, not text buttons.
 - Primary target is Android portrait; export presets exist for Android, Windows, and Web (outputs go to `../output/`, which is gitignored).

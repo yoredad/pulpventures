@@ -1,4 +1,5 @@
 1. The Criminal Mastermind
+Gender: M
 Names:
 Dr. Vexor
 The Crimson Brain
@@ -36,6 +37,7 @@ agility: 15
 health: 10
 
 2. The Mad Scientist
+Gender: M
 
 Names:
 Dr. Inferno
@@ -74,6 +76,7 @@ agility: 14
 health: 10
 
 3. The Foreign Spy
+Gender: M
 
 Names:
 Templeton Peck
@@ -112,6 +115,7 @@ agility: 13
 health: 10
 
 4. The Crime Boss
+Gender: M
 
 Names:
 Big Lou Marconi
@@ -150,6 +154,7 @@ agility: 17
 health: 10
  
 5. The Masked Nemesis
+Gender: M
 
 Names:
 The Black Cobra
@@ -188,6 +193,7 @@ agility: 15
 health: 10
 
 6. The Evil Aristocrat
+Gender: M
 
 Names:
 Baron Von Grimm
@@ -227,6 +233,7 @@ health: 10
 
  
 7. The Cult Leader
+Gender: M
 
 Names:
 The Golden Prophet
@@ -265,6 +272,7 @@ agility: 10
 health: 10
 
 8. The Pirate King
+Gender: M
 
 Names:
 Captain Bloodhawk
@@ -303,6 +311,7 @@ agility: 12
 health: 10
 
 9. The Geneticist
+Gender: M
 
 Names:
 Dr. Mureau
@@ -340,6 +349,7 @@ agility: 14
 health: 10
 
 10. The Corrupt Business Tycoon
+Gender: M
 
 Names:
 Horace Blackwell
@@ -378,6 +388,7 @@ agility: 9
 health: 10
 
 11. The Rival Ace
+Gender: M
 
 Names:
 Baron Blitz
@@ -416,6 +427,7 @@ agility: 11
 health: 10
 
 12. The Sadistic Enforcer
+Gender: M
 
 Names:
 Crusher Kane
@@ -454,6 +466,7 @@ agility: 14
 health: 10
 
 13. The Femme Fatale
+Gender: F
 
 Names:
 Velvet Vane
@@ -492,6 +505,7 @@ agility: 12
 health: 10
 
 14. The Corrupt Official
+Gender: M
 
 Names:
 Mayor Black
@@ -530,6 +544,7 @@ agility: 9
 health: 10
 
 15. The Conqueror
+Gender: M
 
 Names:
 Emperor Zorak
@@ -568,6 +583,7 @@ health: 10
 
 
 16. The Occult Master
+Gender: M
 
 Names:
 The Shadow Pharaoh
@@ -606,6 +622,7 @@ agility: 16
 health: 10
 
 17. The Gentleman Thief
+Gender: M
 
 Names:
 Sebastian Black
@@ -644,6 +661,7 @@ agility: 17
 health: 10
 
 18. The Twisted Inventor
+Gender: M
 
 Names:
 Dr. Gearheart
@@ -682,6 +700,7 @@ agility: 16
 health: 10
 
 19. The Ruthless Explorer
+Gender: M
 
 Names:
 Rex Hawthorne
@@ -720,6 +739,7 @@ agility: 15
 health: 10
 
 20. The Shadowy Society
+Gender: M
 
 Names:
 The Hidden Regent

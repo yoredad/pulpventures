@@ -47,5 +47,6 @@ Evade action = select a random villain from the villains.json file and place in 
 Fight action = select a random villain from the villains.json file and place in the game state script.  select a random hero from the heroes.json file and place in the game state script.
 Run action = select a random villain from the villains.json file and place in the game state script.  select a random hero from the heroes.json file and place in the game state script.
 Outwit action = select a random villain from the villains.json file and place in the game state script.  select a random hero from the heroes.json file and place in the game state script.
+Seduce action = if the current villain is female, launch the seduce mini game.  the button is disabled for male villains.
 Back action = return to the mini games screen
 
