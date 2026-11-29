@@ -8,6 +8,7 @@ extends Control
 
 const ROUND_DELAY := 3.0
 const OUTWIT_IMAGE := preload("res://assets/special/outwit.jpg")
+const OUTWIT_SUCCESS_IMAGE := preload("res://assets/special/outwit_success.jpg")
 
 const WEAPONS := ["Gun", "Sword", "Crowbar", "Knife", "Bomb"]
 
@@ -340,6 +341,7 @@ func _resolve_round(hero_weapon: String, villain_weapon: String) -> String:
 
 func _finish_match(winner: String) -> void:
 	if winner == "hero wins":
+		villain_portrait.texture = OUTWIT_SUCCESS_IMAGE
 		_set_message("Hero wins the match!")
 	else:
 		_set_message("Villain wins the match!")

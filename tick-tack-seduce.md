@@ -10,7 +10,7 @@
 - The hero and villain come from `GameState.hero` and `GameState.villain`.
 - The overlay sets `get_tree().quit_on_go_back = false` while it is alive and restores the previous value on exit.
 - On match end, call `MessageBus.notify("seduce", "hero wins")` or `MessageBus.notify("seduce", "villain wins")`. The caller's listener consumes the result.
-- The overlay only reports the result. It does not apply mission consequences; callers handle health, inventory, mission progression, and similar effects.
+- The overlay reports the result and applies only the permanent luck change from a natural 20 or natural 1. It does not apply other mission consequences; callers handle health, inventory, mission progression, and similar effects.
 
 ## Match Rules
 - Female villain only. The caller enforces this; the overlay assumes `GameState.villain.gender == "F"`.
@@ -40,12 +40,13 @@ Viewport: 1080x2400.
 - Play starts the match.
 - Back closes the overlay.
 - About opens the seduce guide modal.
-- The overlay always shows Play, Back, and About. The caller is responsible for disabling or rejecting the mini game when the villain is male.
+- Only the minigame-mode initial screen shows Play, Back, and About. They are hidden in the match view and absent in mission mode. The caller is responsible for disabling or rejecting the mini game when the villain is male.
 
 
 ### Match view
 
 - Villain portrait 1080x1100 at `(0, 0)`, using `GameState.villain["portrait"]`. Fall back to `res://assets/special/seduce.jpg` if the portrait is missing.
+- On hero victory, replace the portrait with `res://assets/special/seduce_success.jpg` (1080x1100).
 - Upper message area 1080x100 at `y = 1100`. Shows the turn hint, villain lines, and the final success or fail line.
 - Green play mat 1080x1100 at `(0, 1200)`. Use the same green mat style as the outwit play mat.
 - Black grid lines 5px thick. Draw two vertical and two horizontal lines, each 930px long. The grid is 930x930 and centered in the play mat at `(75, 1285)`. The internal vertical lines are at `x = 385` and `x = 695`; the internal horizontal lines are at `y = 1595` and `y = 1905`.
@@ -120,7 +121,7 @@ Viewport: 1080x2400.
   - Show "Your Turn Sugar!" in the upper message area, clear the lower message area, and unlock the board.
   - When the player selects an empty square, lock the board and place a heart.
   - Show a random player line in the lower message area and clear the upper message area.
-  - If the player has three hearts in a row, show a random seduction success line in the upper message area, clear the lower message area, notify `hero wins`, wait 3 seconds, and close the overlay.
+  - If the player has three hearts in a row, replace the villain portrait with `res://assets/special/seduce_success.jpg`, show a random seduction success line in the upper message area, clear the lower message area, notify `hero wins`, wait 3 seconds, and close the overlay.
   - Otherwise, if the board is full, resolve a cat.
   - Otherwise, wait 3 seconds and start the villain turn.
 - Villain turn:
@@ -140,6 +141,7 @@ Viewport: 1080x2400.
 
 - If the villain can win, play a winning move.
 - Otherwise, if the player can win, play a blocking move.
+- Otherwise, play the middle square if it's available.
 - Otherwise, play a random open square.
 - If multiple moves satisfy the current step, choose one at random.
 

@@ -4,10 +4,12 @@ const MENU_SCENE := "res://scenes/menu_screen.tscn"
 const ABOUT_MODAL_SCENE := preload("res://scenes/character_about_modal.tscn")
 const OUTWIT_SCENE := preload("res://scenes/outwit.tscn")
 const SEDUCE_SCENE := preload("res://scenes/seduce.tscn")
+const EVADE_SCENE := preload("res://scenes/evade.tscn")
 
 @onready var back_button: TextureButton = %BackButton
 @onready var hero_about_button: TextureButton = %HeroAboutButton
 @onready var villain_about_button: TextureButton = %VillainAboutButton
+@onready var evade_button: TextureButton = %EvadeButton
 @onready var outwit_button: TextureButton = %OutwitButton
 @onready var seduce_button: TextureButton = %SeduceButton
 @onready var hero_name_label: Label = %HeroNameLabel
@@ -29,8 +31,11 @@ func _ready() -> void:
 		message_bus.register("outwit", self)
 		message_bus.unregister("seduce", self)
 		message_bus.register("seduce", self)
+		message_bus.unregister("evade", self)
+		message_bus.register("evade", self)
 	hero_about_button.pressed.connect(_on_about_pressed.bind("hero"))
 	villain_about_button.pressed.connect(_on_about_pressed.bind("villain"))
+	evade_button.pressed.connect(_on_evade_pressed)
 	outwit_button.pressed.connect(_on_outwit_pressed)
 	seduce_button.pressed.connect(_on_seduce_pressed)
 	back_button.pressed.connect(_on_back_pressed)
@@ -42,10 +47,11 @@ func _exit_tree() -> void:
 	if message_bus:
 		message_bus.unregister("outwit", self)
 		message_bus.unregister("seduce", self)
+		message_bus.unregister("evade", self)
 
 
 func notify(topic: String, message: String) -> void:
-	if topic == "outwit" or topic == "seduce":
+	if topic == "outwit" or topic == "seduce" or topic == "evade":
 		message_area.text = message
 
 
@@ -77,6 +83,12 @@ func _refresh_seduce_button() -> void:
 		is_female = str(game_state.villain.get("gender", "")).to_upper() == "F"
 	seduce_button.disabled = not is_female
 	seduce_button.modulate = Color(1, 1, 1, 1) if is_female else Color(1, 1, 1, 0.5)
+
+
+func _on_evade_pressed() -> void:
+	var evade: Control = EVADE_SCENE.instantiate()
+	evade.set("minigame_mode", true)
+	add_child(evade)
 
 
 func _on_outwit_pressed() -> void:

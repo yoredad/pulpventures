@@ -9,12 +9,14 @@ extends Control
 const ROUND_DELAY := 3.0
 const MAX_CATS := 3
 const SEDUCE_IMAGE := preload("res://assets/special/seduce.jpg")
+const SEDUCE_SUCCESS_IMAGE := preload("res://assets/special/seduce_success.jpg")
 const HEART_TEXTURE := preload("res://assets/buttons/heart.png")
 const DAGGER_TEXTURE := preload("res://assets/buttons/dagger.png")
 
 const EMPTY := 0
 const HEART := 1
 const DAGGER := 2
+const MIDDLE_SQUARE := 4
 
 const WIN_LINES := [
 	[0, 1, 2],
@@ -344,6 +346,7 @@ func _finish_match(winner: String) -> void:
 	_board_locked = true
 	_set_board_enabled(false)
 	if winner == "hero wins":
+		villain_portrait.texture = SEDUCE_SUCCESS_IMAGE
 		_set_upper_message(_pick_random(SEDUCTION_SUCCESS_LINES))
 	else:
 		_set_upper_message(_pick_random(SEDUCTION_FAIL_LINES))
@@ -423,10 +426,13 @@ func _choose_villain_move() -> int:
 			blocking.append(index)
 		_board[index] = EMPTY
 
+	# Spec priority: win, block, middle, random open square.
 	if not winning.is_empty():
 		return int(winning.pick_random())
 	if not blocking.is_empty():
 		return int(blocking.pick_random())
+	if _board[MIDDLE_SQUARE] == EMPTY:
+		return MIDDLE_SQUARE
 	if open.is_empty():
 		return -1
 	return int(open.pick_random())

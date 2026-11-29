@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgy4qb8ykf4ks"
-path="res://.godot/imported/Untitled.jpg-85824dfaddd723b74c27860236c7b1e6.ctex"
+uid="uid://imb64t2j3yxd"
+path="res://.godot/imported/beam.jpg-66ebc1ff8f1d3bc75f3d3f1ca6d1c805.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/special/Untitled.jpg"
-dest_files=["res://.godot/imported/Untitled.jpg-85824dfaddd723b74c27860236c7b1e6.ctex"]
+source_file="res://assets/buttons/beam.jpg"
+dest_files=["res://.godot/imported/beam.jpg-66ebc1ff8f1d3bc75f3d3f1ca6d1c805.ctex"]
 
 [params]
 

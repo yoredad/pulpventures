@@ -96,7 +96,7 @@ Viewport: 1080x2400.
    - `Tie! No one scores.`
 4. Disable the weapon buttons while the result is visible.
 5. If neither side has 2 wins, wait 3 seconds and start the next round.
-6. If a side has 2 wins, display `Hero wins the match!` or `Villain wins the match!`, call `MessageBus.notify("outwit", "hero wins")` or `MessageBus.notify("outwit", "villain wins")`, wait 3 seconds, then `queue_free()` the overlay.
+6. If a side has 2 wins, display `Hero wins the match!` or `Villain wins the match!`. On hero victory, also replace the villain portrait with `res://assets/special/outwit_success.jpg`. Call `MessageBus.notify("outwit", "hero wins")` or `MessageBus.notify("outwit", "villain wins")`, wait 3 seconds, then `queue_free()` the overlay.
 
 The final notification happens as soon as the final result is displayed, so the caller can update its own UI behind the overlay during the 3-second wait.
 
@@ -211,6 +211,7 @@ Display one of these randomly when the carried wits result is a failure:
 Use `res://` paths, never absolute Windows paths.
 
 - `res://assets/special/outwit.jpg` (1080x1100)
+- `res://assets/special/outwit_success.jpg` (1080x1100)
 - `res://assets/buttons/button_play.jpg` (200x100)
 - `res://assets/buttons/button_back.jpg` (200x100)
 - `res://assets/buttons/button_about.jpg` (200x100)

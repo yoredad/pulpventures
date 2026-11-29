@@ -1,0 +1,492 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/evade.gd" id="1_evade"]
+[ext_resource type="Texture2D" path="res://assets/special/evade.jpg" id="2_evade_image"]
+[ext_resource type="Texture2D" path="res://assets/buttons/button_play.jpg" id="3_play"]
+[ext_resource type="Texture2D" path="res://assets/buttons/button_back.jpg" id="4_back"]
+[ext_resource type="Texture2D" path="res://assets/buttons/button_about.jpg" id="5_about"]
+[ext_resource type="Texture2D" path="res://assets/buttons/man_right.jpg" id="6_man_right"]
+[ext_resource type="Texture2D" path="res://assets/buttons/man_left.jpg" id="7_man_left"]
+[ext_resource type="Texture2D" path="res://assets/buttons/flashlight.jpg" id="8_flashlight"]
+[ext_resource type="Texture2D" path="res://assets/buttons/beam.jpg" id="9_beam"]
+[ext_resource type="Texture2D" path="res://assets/buttons/left.jpg" id="10_left"]
+[ext_resource type="Texture2D" path="res://assets/buttons/right.jpg" id="11_right"]
+
+[sub_resource type="StyleBoxFlat" id="MessageStyle"]
+content_margin_left = 24.0
+content_margin_top = 6.0
+content_margin_right = 24.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0863, 0.0706, 0.0588, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8275, 0.6588, 0.302, 0.35)
+
+[sub_resource type="StyleBoxFlat" id="AboutPanelStyle"]
+bg_color = Color(0.0863, 0.0706, 0.0588, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8275, 0.6588, 0.302, 0.55)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="Evade" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+z_index = 100
+mouse_filter = 0
+script = ExtResource("1_evade")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="InitialView" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="IntroImage" type="TextureRect" parent="InitialView"]
+layout_mode = 0
+offset_right = 1080.0
+offset_bottom = 1100.0
+mouse_filter = 2
+texture = ExtResource("2_evade_image")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BottomPanel" type="Control" parent="InitialView"]
+layout_mode = 0
+offset_top = 1200.0
+offset_right = 1080.0
+offset_bottom = 2400.0
+mouse_filter = 2
+
+[node name="InitialButtons" type="VBoxContainer" parent="InitialView/BottomPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -160.0
+offset_right = 100.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PlayButton" type="TextureButton" parent="InitialView/BottomPanel/InitialButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_play")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="InitialBackButton" type="TextureButton" parent="InitialView/BottomPanel/InitialButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("4_back")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AboutButton" type="TextureButton" parent="InitialView/BottomPanel/InitialButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("5_about")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="MessageArea" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 1100.0
+offset_right = 1080.0
+offset_bottom = 1200.0
+theme_override_styles/panel = SubResource("MessageStyle")
+
+[node name="MessageLabel" type="Label" parent="MessageArea"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="MatchView" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VillainPortrait" type="TextureRect" parent="MatchView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 1080.0
+offset_bottom = 1100.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="PlayMat" type="Control" parent="MatchView"]
+layout_mode = 0
+offset_top = 1200.0
+offset_right = 1080.0
+offset_bottom = 2300.0
+mouse_filter = 2
+
+[node name="MatBackground" type="ColorRect" parent="MatchView/PlayMat"]
+layout_mode = 0
+offset_right = 1080.0
+offset_bottom = 1100.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColumnGapBackground" type="ColorRect" parent="MatchView/PlayMat"]
+layout_mode = 0
+offset_left = 28.0
+offset_right = 1052.0
+offset_bottom = 1100.0
+mouse_filter = 2
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Column0" type="Control" parent="MatchView/PlayMat"]
+layout_mode = 0
+offset_left = 32.0
+offset_right = 232.0
+offset_bottom = 1100.0
+mouse_filter = 0
+
+[node name="Background" type="ColorRect" parent="MatchView/PlayMat/Column0"]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 1100.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flashlight" type="TextureRect" parent="MatchView/PlayMat/Column0"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 100.0
+offset_right = 150.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("8_flashlight")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Beam" type="TextureRect" parent="MatchView/PlayMat/Column0"]
+visible = false
+layout_mode = 0
+offset_top = 200.0
+offset_right = 200.0
+offset_bottom = 900.0
+mouse_filter = 2
+texture = ExtResource("9_beam")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Column1" type="Control" parent="MatchView/PlayMat"]
+layout_mode = 0
+offset_left = 236.0
+offset_right = 436.0
+offset_bottom = 1100.0
+mouse_filter = 0
+
+[node name="Background" type="ColorRect" parent="MatchView/PlayMat/Column1"]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 1100.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flashlight" type="TextureRect" parent="MatchView/PlayMat/Column1"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 100.0
+offset_right = 150.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("8_flashlight")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Beam" type="TextureRect" parent="MatchView/PlayMat/Column1"]
+visible = false
+layout_mode = 0
+offset_top = 200.0
+offset_right = 200.0
+offset_bottom = 900.0
+mouse_filter = 2
+texture = ExtResource("9_beam")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Column2" type="Control" parent="MatchView/PlayMat"]
+layout_mode = 0
+offset_left = 440.0
+offset_right = 640.0
+offset_bottom = 1100.0
+mouse_filter = 0
+
+[node name="Background" type="ColorRect" parent="MatchView/PlayMat/Column2"]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 1100.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flashlight" type="TextureRect" parent="MatchView/PlayMat/Column2"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 100.0
+offset_right = 150.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("8_flashlight")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Beam" type="TextureRect" parent="MatchView/PlayMat/Column2"]
+visible = false
+layout_mode = 0
+offset_top = 200.0
+offset_right = 200.0
+offset_bottom = 900.0
+mouse_filter = 2
+texture = ExtResource("9_beam")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Column3" type="Control" parent="MatchView/PlayMat"]
+layout_mode = 0
+offset_left = 644.0
+offset_right = 844.0
+offset_bottom = 1100.0
+mouse_filter = 0
+
+[node name="Background" type="ColorRect" parent="MatchView/PlayMat/Column3"]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 1100.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flashlight" type="TextureRect" parent="MatchView/PlayMat/Column3"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 100.0
+offset_right = 150.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("8_flashlight")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Beam" type="TextureRect" parent="MatchView/PlayMat/Column3"]
+visible = false
+layout_mode = 0
+offset_top = 200.0
+offset_right = 200.0
+offset_bottom = 900.0
+mouse_filter = 2
+texture = ExtResource("9_beam")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Column4" type="Control" parent="MatchView/PlayMat"]
+layout_mode = 0
+offset_left = 848.0
+offset_right = 1048.0
+offset_bottom = 1100.0
+mouse_filter = 0
+
+[node name="Background" type="ColorRect" parent="MatchView/PlayMat/Column4"]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 1100.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flashlight" type="TextureRect" parent="MatchView/PlayMat/Column4"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 100.0
+offset_right = 150.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("8_flashlight")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Beam" type="TextureRect" parent="MatchView/PlayMat/Column4"]
+visible = false
+layout_mode = 0
+offset_top = 200.0
+offset_right = 200.0
+offset_bottom = 900.0
+mouse_filter = 2
+texture = ExtResource("9_beam")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="PlayerIcon" type="TextureRect" parent="MatchView/PlayMat"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 440.0
+offset_top = 900.0
+offset_right = 640.0
+offset_bottom = 1100.0
+mouse_filter = 2
+texture = ExtResource("6_man_right")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ControlRow" type="Control" parent="MatchView"]
+layout_mode = 0
+offset_top = 2300.0
+offset_right = 1080.0
+offset_bottom = 2400.0
+
+[node name="LeftButton" type="TextureButton" parent="MatchView/ControlRow"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+texture_normal = ExtResource("10_left")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="RightButton" type="TextureButton" parent="MatchView/ControlRow"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 980.0
+offset_right = 1080.0
+offset_bottom = 100.0
+texture_normal = ExtResource("11_right")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ScoreLabel" type="Label" parent="MatchView/ControlRow"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.75, 1)
+theme_override_font_sizes/font_size = 44
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AboutModal" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="AboutModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="AboutPanel" type="PanelContainer" parent="AboutModal"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -600.0
+offset_right = 440.0
+offset_bottom = 600.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("AboutPanelStyle")
+
+[node name="Margin" type="MarginContainer" parent="AboutModal/AboutPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Layout" type="VBoxContainer" parent="AboutModal/AboutPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="AboutModal/AboutPanel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8275, 0.6588, 0.302, 1)
+theme_override_font_sizes/font_size = 56
+text = "EVADE GUIDE"
+horizontal_alignment = 1
+
+[node name="AboutDetails" type="RichTextLabel" parent="AboutModal/AboutPanel/Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 34
+theme_override_font_sizes/bold_font_size = 34
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="AboutBackButton" type="TextureButton" parent="AboutModal/AboutPanel/Margin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("4_back")
+ignore_texture_size = true
+stretch_mode = 0

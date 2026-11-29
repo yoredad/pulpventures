@@ -43,7 +43,7 @@ Seduce "C:\Users\YoreDad\Projects\godot\pulpventures\assets\buttons\button_seduc
 along the bottom 20px from the right border of the viewport and 10px from the bottom add a back button
 Back  "C:\Users\YoreDad\Projects\godot\pulpventures\assets\buttons\button_back.jpg"
 
-Evade action = select a random villain from the villains.json file and place in the game state script.  select a random hero from the heroes.json file and place in the game state script.
+Evade action = launch the evade mini game using the current GameState villain and hero.  The mini games screen selects a random villain and hero when it loads.
 Fight action = select a random villain from the villains.json file and place in the game state script.  select a random hero from the heroes.json file and place in the game state script.
 Run action = select a random villain from the villains.json file and place in the game state script.  select a random hero from the heroes.json file and place in the game state script.
 Outwit action = select a random villain from the villains.json file and place in the game state script.  select a random hero from the heroes.json file and place in the game state script.

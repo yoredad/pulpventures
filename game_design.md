@@ -87,6 +87,7 @@ Phase C.
 4.a add fight,evade,run,outwit,seduce button for the user to click and randomly roll a value from 1-20.  seduce will be disabled if opponent is maie.
 4.b rolls are augmented with player statistics speed,strength,wits,charm,agility
 4.c randomly compute a difficulty from 1 to 20 and compare the roll + stat bonus: fight->strength,evade->agility,run->speed,outwit->wits,seduce->charm
+note: the evade mini game follows `evade_minigame.md`; that plan supersedes the generic evade d20/difficulty rules in this section.
 4.d success a 50% chance of a random item: crowbar, dynamite, lockpick, tonic=health +1, adrenaline->speed+1, elixer->strength+1, mushroom->wits+1,blue pill->charm+1,monkey paw->agility+1
 4.e stat boosting items are consumed immediately and the corresponding stat boosted.  the rest are carried in inventory
 4.e failure results in  health -1 and loss of inventory items.
